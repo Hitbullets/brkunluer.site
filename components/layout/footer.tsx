@@ -16,7 +16,7 @@ export function Footer() {
             <h2 className='mt-6 max-w-3xl font-display text-[clamp(2.75rem,5vw,5rem)] leading-[.95] tracking-[-.035em]'>
               Tek bir işi seçelim. Çalışan bir sisteme dönüştürelim.
             </h2>
-            <Link href='/ai-is-akisi-sprinti' className='factory-cta mt-8 inline-flex items-center gap-3 rounded-sm px-5 py-3 text-sm font-semibold transition-transform hover:translate-x-1'>
+            <Link prefetch={false} href='/ai-is-akisi-sprinti' className='factory-cta mt-8 inline-flex items-center gap-3 rounded-sm px-5 py-3 text-sm font-semibold transition-transform hover:translate-x-1'>
               3 günlük sprinti keşfet <ArrowUpRight className='h-4 w-4' />
             </Link>
           </div>
@@ -29,7 +29,7 @@ export function Footer() {
 
         <div className='grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4'>
           <div>
-            <Link href='/' className='text-lg font-semibold'>Burak Ünlüer</Link>
+            <Link prefetch={false} href='/' className='text-lg font-semibold'>Burak Ünlüer</Link>
             <p className='mt-3 max-w-xs text-sm leading-6 text-muted-foreground'>{SiteConfig.author.bio}</p>
           </div>
           <FooterGroup title='Üretim' links={[
@@ -58,7 +58,7 @@ function FooterGroup({ title, links }: { title: string; links: Array<[string, st
     <nav aria-label={title}>
       <p className='font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground'>{title}</p>
       <ul className='mt-4 space-y-3 text-sm text-muted-foreground'>
-        {links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
+        {links.map(([label, href]) => <li key={href}><Link prefetch={false} href={href}>{label}</Link></li>)}
       </ul>
     </nav>
   )

@@ -29,7 +29,7 @@ export function ProjectDetail({ project, serializedBody }: { project: Project; s
               {project.portfolioRole && <p className='mt-6 max-w-3xl border-l border-accent pl-4 text-sm leading-6 text-muted-foreground'>{project.portfolioRole}</p>}
             </div>
             <div className='flex flex-col justify-end gap-3 lg:col-span-4'>
-              {project.liveUrl && <Button asChild variant='outline'><a href={project.liveUrl} target='_blank' rel='noopener noreferrer'>Canlı ürünü aç <ArrowUpRight /></a></Button>}
+              {project.slug !== 'adres-moda' && project.liveUrl && <Button asChild variant='outline'><a href={project.liveUrl} target='_blank' rel='noopener noreferrer'>Canlı ürünü aç <ArrowUpRight /></a></Button>}
               {project.repositoryUrl && <Button asChild variant='outline'><a href={project.repositoryUrl} target='_blank' rel='noopener noreferrer'>GitHub kaynağını aç <ArrowUpRight /></a></Button>}
               {hasPrivateRepository && (
                 <div className='border border-border bg-card p-4 text-sm leading-6 text-muted-foreground'>

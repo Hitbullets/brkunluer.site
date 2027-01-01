@@ -23,7 +23,7 @@ export default async function AIFactoryPage() {
       <section className='editorial-dark border-b border-white/15'>
         <Container className='grid gap-10 py-20 lg:grid-cols-12 lg:py-28'>
           <div className='lg:col-span-5'><p className='editorial-kicker !text-white/55'>02 / AI Factory</p><h1 className='mt-7 text-display-lg'>AI üretimini bir sisteme dönüştürür.</h1><p className='mt-7 max-w-xl text-body-lg text-white/60'>Ajanlar, promptlar, değerlendirme ve otomasyon adımları aynı ürün mantığında birleşir. Amaç daha fazla araç değil; daha okunabilir ve tekrar edilebilir üretimdir.</p><div className='mt-10 flex flex-wrap gap-3'><Button asChild className='border-[#d66a4c] bg-[#d66a4c] text-[#171613] hover:bg-[#e07a5d]'><Link href='/metotlar'>Sistem kitaplığı <ArrowRight /></Link></Button><Button asChild variant='outline' className='border-white/25 text-white hover:bg-white/10'><Link href='/iletisim'>Projeni anlat</Link></Button></div></div>
-          <div className='relative min-h-[420px] overflow-hidden border border-white/20 lg:col-span-7'><Image src='/images/projects/ai-factory-cover.png' alt='AI Factory sistem kapağı' fill className='object-cover' sizes='(max-width: 1024px) 100vw, 58vw' priority /></div>
+          <div className='relative min-h-[420px] overflow-hidden border border-white/20 lg:col-span-7'><Image src='/images/projects/ai-factory-cover.webp' alt='AI Factory sistem kapağı' fill className='object-cover' sizes='(max-width: 1024px) 100vw, 58vw' priority /></div>
         </Container>
       </section>
 
