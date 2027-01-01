@@ -1,12 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useSyncExternalStore } from 'react'
-import { ArrowRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { ArrowRight, ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { SiteConfig } from '@/lib/site'
-import { Button } from '@/components/ui/button'
-import { MobileNavLink, NavLink } from '@/components/ui/nav-link'
 
 function subscribeToTheme(callback: () => void) {
   const observer = new MutationObserver(callback)
@@ -21,54 +20,86 @@ function getThemeSnapshot() {
 export function Header() {
   const { setTheme } = useTheme()
   const isDark = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
   const themeLabel = isDark ? 'Aydınlık moda geç' : 'Karanlık moda geç'
+  const active = (href: string) => pathname === href || pathname.startsWith(href + '/')
+
+  function closeMenu() {
+    dialog.current?.close()
+  }
+
+  useEffect(() => {
+    closeMenu()
+  }, [pathname])
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1280px)')
+    const onResize = () => { if (media.matches) closeMenu() }
+    const onScroll = () => { if (header.current) header.current.dataset.scrolled = String(window.scrollY > 24) }
+    media.addEventListener('change', onResize)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      media.removeEventListener('change', onResize)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
 
   return (
-    <header className='studio-header sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl'>
-      <nav className='mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8' aria-label='Ana menü'>
-        <div className='flex h-[4.75rem] items-center justify-between gap-5'>
-          <Link href='/' className='group flex shrink-0 items-center gap-3' aria-label='Burak Ünlüer ana sayfa'>
-            <span className='grid h-11 w-11 place-items-center rounded-sm bg-[#B4472D] font-mono text-sm font-bold tracking-tighter text-[#FFFAF3] transition-transform group-hover:rotate-[-6deg]'>BÜ</span>
-            <span>
-              <span className='block text-sm font-semibold tracking-[-0.02em]'>Burak Ünlüer</span>
-              <span className='mt-0.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground'>AI Factory / Eskişehir</span>
-            </span>
+    <header ref={header} className='studio-header motion-nav sticky top-0 z-50'>
+      <nav className='motion-nav-shell' aria-label='Ana menü'>
+        <Link prefetch={false} href='/' className='motion-nav-brand' aria-label='Burak Ünlüer, ana sayfa'>
+          <span className='motion-nav-mark' aria-hidden='true'>B<span>Ü</span><i /></span>
+          <span className='motion-nav-wordmark'>
+            <span>Burak Ünlüer</span>
+            <small>AI FACTORY / STUDIO</small>
+          </span>
+        </Link>
+        <div className='motion-nav-links'>
+          {SiteConfig.nav.map(item => (
+            <Link key={item.href} href={item.href} prefetch={false}
+              aria-current={active(item.href) ? 'page' : undefined}
+              className='motion-nav-link'>{item.label}</Link>
+          ))}
+        </div>
+        <div className='motion-nav-actions'>
+          <button type='button' className='motion-nav-icon' aria-label={themeLabel}
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}>
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <Link prefetch={false} href='/iletisim' className='studio-header-cta motion-nav-cta'>
+            <span>Proje başlat</span><ArrowUpRight size={17} aria-hidden='true' />
           </Link>
-
-          <div className='hidden items-center gap-1 xl:flex'>
-            {SiteConfig.nav.map((item) => <NavLink key={item.href} href={item.href}>{item.label}</NavLink>)}
-            <Link href='/iletisim' className='studio-header-cta ml-3 inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold'>
-              Teklif iste <ArrowRight className='h-3.5 w-3.5' />
-            </Link>
-            <Button variant='ghost' size='icon-sm' aria-label={themeLabel} onClick={() => setTheme(isDark ? 'light' : 'dark')} className='ml-1 text-foreground hover:bg-muted'>
-              {isDark ? <Sun /> : <Moon />}
-            </Button>
-          </div>
-
-          <div className='flex items-center gap-1 xl:hidden'>
-            <Button variant='ghost' size='icon-sm' aria-label={themeLabel} onClick={() => setTheme(isDark ? 'light' : 'dark')}>
-              {isDark ? <Sun /> : <Moon />}
-            </Button>
-            <Button variant='ghost' size='icon-sm' aria-label={mobileOpen ? 'Menüyü kapat' : 'Menüyü aç'} onClick={() => setMobileOpen(!mobileOpen)}>
-              {mobileOpen ? <X /> : <Menu />}
-            </Button>
-          </div>
+          <button type='button' ref={trigger} className='motion-nav-icon motion-nav-menu'
+            aria-label='Menüyü aç' aria-haspopup='dialog' aria-controls='motion-mobile-menu'
+            onClick={() => {
+              dialog.current?.showModal()
+              document.documentElement.classList.add('motion-menu-open')
+            }}><Menu size={23} /></button>
         </div>
       </nav>
-
-      {mobileOpen && (
-        <div className='border-t border-border bg-background text-foreground xl:hidden'>
-          <div className='mx-auto max-w-[1320px] space-y-1 px-4 py-4 sm:px-6 lg:px-8'>
-            {SiteConfig.nav.map((item) => (
-              <MobileNavLink key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>{item.label}</MobileNavLink>
-            ))}
-            <Link href='/iletisim' onClick={() => setMobileOpen(false)} className='studio-header-mobile-cta mt-3 flex items-center justify-between rounded-sm px-4 py-3 text-sm font-semibold'>
-              Teklif iste <ArrowRight className='h-4 w-4' />
-            </Link>
-          </div>
+      <dialog ref={dialog} id='motion-mobile-menu' className='motion-nav-dialog'
+        aria-label='Mobil navigasyon'
+        onClose={() => {
+          document.documentElement.classList.remove('motion-menu-open')
+          trigger.current?.focus({ preventScroll: true })
+        }}>
+        <div className='motion-nav-dialog-top'>
+          <span>Burak Ünlüer <small>AI FACTORY / STUDIO</small></span>
+          <button type='button' className='motion-nav-icon' onClick={closeMenu} aria-label='Menüyü kapat' autoFocus><X size={25} /></button>
         </div>
-      )}
+        <nav aria-label='Mobil menü bağlantıları' className='motion-nav-dialog-links'>
+          <Link href='/' prefetch={false} onClick={closeMenu} aria-current={pathname === '/' ? 'page' : undefined}>Ana sayfa <ArrowRight size={20} /></Link>
+          {SiteConfig.nav.map(item => (
+            <Link key={item.href} href={item.href} prefetch={false} onClick={closeMenu}
+              aria-current={active(item.href) ? 'page' : undefined}>{item.label}<ArrowRight size={20} /></Link>
+          ))}
+        </nav>
+        <Link href='/iletisim' prefetch={false} onClick={closeMenu} className='studio-header-mobile-cta motion-nav-dialog-cta'>Proje başlat <ArrowUpRight size={21} /></Link>
+      </dialog>
     </header>
   )
 }

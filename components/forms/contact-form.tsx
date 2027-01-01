@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import { contactSchema } from "@/lib/validations"
 
+import rows from '@/lib/projeler.json'
 import { SiteConfig } from "@/lib/site"
 
 const draft = process.env.NEXT_PUBLIC_HOSTINGER_STATIC === "1"
@@ -16,6 +17,12 @@ export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [message, setMessage] = useState("")
   const formRef = useRef<HTMLFormElement>(null)
+  useEffect(()=>{
+    const slug=new URLSearchParams(location.search).get("proje")
+    const row=rows.find(r=>r[0]===slug)
+    const input=formRef.current?.querySelector<HTMLInputElement>("#subject")
+    if(row&&input&&!input.value)input.value=row[1]+" — "+row[5]
+  },[])
 
   async function handleSubmit(formData: FormData) {
     setStatus("loading")

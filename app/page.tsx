@@ -1,6 +1,8 @@
+import { Vitrin } from '@/components/home/vitrin'
+import { Mascot } from '@/components/home/mascot'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Container } from '@/components/layout/container'
 
 const services: Array<[string, string, string]> = [
@@ -12,26 +14,11 @@ const services: Array<[string, string, string]> = [
 
 export default function Home() {
   return (
-    <Container className="folio">
-      <section className="intro">
-        <div>
-          <p className="stamp">Burak Ünlüer &nbsp; / &nbsp; Eskişehir</p>
-          <h1>Web tasarım <br />ve <em>yapay zekâ</em><br />otomasyonu.</h1>
-          <p className="lead">İşletmeniz için web siteleri geliştiriyor, ilk müşteri mesajından randevu takibine kadar tekrar eden işleri otomatikleştiriyorum.</p>
-          <div className="actions">
-            <Link href="/iletisim">Projenizi anlatın <ArrowUpRight /></Link>
-            <a href="#hizmetler">Hizmetler <ArrowDown /></a>
-          </div>
-        </div>
-        <Link href="/hakkinda" className="portrait">
-          <Image src="/images/portraits/burak-portrait-wide.jpeg" alt="Burak Ünlüer" width={1122} height={1401} preload />
-          <span>Hakkımda <ArrowUpRight /></span>
-        </Link>
-      </section>
+    <><Vitrin/><Container className="folio">
       <section id="hizmetler" className="offer">
         <h2 className="stamp">01 &nbsp; / &nbsp; Hizmetler</h2>
         {services.map(([name, detail, href]) => (
-          <Link key={name} href={href}><h3>{name}</h3><p>{detail}</p><ArrowUpRight /></Link>
+          <Link prefetch={false} key={name} href={href}><h3>{name}</h3><p>{detail}</p><ArrowUpRight /></Link>
         ))}
       </section>
       <section className="work">
@@ -39,10 +26,10 @@ export default function Home() {
           <p className="stamp">02 &nbsp; / &nbsp; Seçili proje</p>
           <h2>InkOS</h2>
           <p className="lead">Bir dövme fikri uygulanabilir bir şablona nasıl dönüşür? InkOS’ta sanatçı vücut bölgesini seçiyor, tasarımı düzenliyor ve baskıdan önce ölçüyü kontrol ediyor.</p>
-          <Link href="/portfolyo/inkos">Projeyi incele <ArrowRight /></Link>
+          <Link prefetch={false} href="/portfolyo/inkos">Projeyi incele <ArrowRight /></Link>
         </div>
-        <Image src="/images/projects/covers/inkos-mockup.png" alt="InkOS tasarım arayüzü" width={1200} height={800} />
+        <Image src="/images/projects/covers/inkos-mockup.webp" alt="InkOS tasarım arayüzü" width={1200} height={800} />
       </section>
-    </Container>
+    <Mascot/><div className="more"><Link prefetch={false} href="/portfolyo/">25 projeyi incele ↗</Link><Link prefetch={false} href="/ai-is-akisi-sprinti/">Üç günlük sprint ↗</Link><Link prefetch={false} href="/hakkinda/">Hakkımda ↗</Link></div></Container></>
   )
 }

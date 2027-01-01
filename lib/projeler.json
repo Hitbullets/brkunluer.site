@@ -1,0 +1,202 @@
+[
+  [
+    "cau-ink",
+    "CAU INK",
+    "Dövmeyi keşfet, sanatçıyı tanı, randevu iste",
+    "Müşteri sitesi",
+    "Balıkesir’deki stüdyo için hizmetleri, sanatçı profilini ve galeriyi aynı randevu yolunda birleştirdim.",
+    "Randevu sitesi kurdurmak istiyorum"
+  ],
+  [
+    "inkos",
+    "InkOS",
+    "Dövme fikrinden ölçülü şablona",
+    "Ürün tasarımı",
+    "Sanatçı önce vücut bölgesini seçiyor. Tasarım onayından sonra baskı ölçüsünü kontrol edebileceği bir çalışma alanı tasarlıyorum.",
+    "Stüdyo pilotunu konuşalım"
+  ],
+  [
+    "saloniq",
+    "SalonIQ",
+    "Randevudan gün sonu kasasına",
+    "SaaS tasarımı",
+    "Salonların randevu, müşteri, stok ve kasa kayıtlarını aynı panelde takip edebilmesi için işlem akışlarını planladım.",
+    "Salonum için demo planlayalım"
+  ],
+  [
+    "ai-factory-os",
+    "AI Factory OS",
+    "Bir iş fikrini sınanabilir ürün planına çevirmek",
+    "Ürün mimarisi",
+    "Bir fikri kullanıcı senaryolarına, istisnalara ve kabul testlerine ayıran yapay zekâ destekli bir sistem tasarladım.",
+    "Üç günlük sprinti konuşalım"
+  ],
+  [
+    "minny",
+    "Minny",
+    "Masaüstünde Türkçe konuşan kod asistanı",
+    "Windows · Kişisel ön sürüm",
+    "Minny, izin verdiğin proje klasörünü özetler. Masaüstündeki karaktere tıklayıp paneli açabilir veya basılı tutarak Türkçe konuşabilirsin.",
+    "Ekibime özel masaüstü asistanı iste"
+  ],
+  [
+    "apex",
+    "Apex Owner Assistant",
+    "Sesli talepten adım adım çalışma planına",
+    "Kişisel asistan · İlk sürüm",
+    "Apex, Türkçe sesli veya yazılı talebi seçilen çalışma alanıyla birlikte değerlendirip kısa bir plan çıkarır. İlk sürümde dosya ve depo erişimi salt okunurdur.",
+    "İş akışım için asistan pilotu iste"
+  ],
+  [
+    "findik-universe",
+    "Fındık Universe",
+    "Bir çıkartmadan tramvay macerasına",
+    "Etkileşimli maskot · iPhone",
+    "Mavi tulumlu Fındık dokunuşlara tepki verir. Tramvay yolculuğunda kazanılan anılar ve çıkartmalar cihazdaki albümde saklanır.",
+    "Markam için etkileşimli maskot tasarla"
+  ],
+  [
+    "cau-ink-movezone-led",
+    "CAU INK × MoveZone",
+    "Hareket hâlinde okunabilen kampanya",
+    "LED reklam",
+    "Stüdyonun kampanya mesajını LED ekran için kısa metin ve tek odaklı görsel olarak kurguladım.",
+    "Ekran kampanyası iste"
+  ],
+  [
+    "google-business-profile-service",
+    "Google Business Profile Data Service",
+    "Harita bağlantısından işletme kaydına",
+    "Veri servisi",
+    "Bir paylaşım bağlantısından yer kimliğini ve işletme bilgilerini düzenli kayda dönüştüren akış.",
+    "Şubelerimi inceleyelim"
+  ],
+  [
+    "premium-listing-platform",
+    "Premium Listing",
+    "İlanlar arasında doğru profili bulmak",
+    "Arayüz prototipi",
+    "Ziyaretçinin öne çıkan ilanlardan profil ayrıntılarına geçmesini sağlayan vitrin.",
+    "İlan sitesi planla"
+  ],
+  [
+    "karesi-periyodik-kontrol",
+    "Karesi Periyodik Kontrol",
+    "Teknik hizmetten teklif talebine",
+    "Kurumsal web",
+    "Kontrol hizmetlerini yerel uzmanlık bilgisi ve teklif talebiyle bir araya getiren site çalışması.",
+    "Teklif formu tasarla"
+  ],
+  [
+    "personal-crm",
+    "Personal CRM",
+    "Görüşmenin ardından sıradaki adım",
+    "Müşteri takibi",
+    "Kişileri ve görüşme geçmişini aynı kayıtta izlemek için sade bir takip aracı.",
+    "Takip akışı kur"
+  ],
+  [
+    "satis-metni-ai",
+    "AI Satış Metni",
+    "Ürün bilgisinden Türkçe satış metnine",
+    "E-ticaret",
+    "Satıcının verdiği ürün özelliklerinden başlık ve açıklama taslağı hazırlayan araç.",
+    "Örnek ürünle dene"
+  ],
+  [
+    "off-ilan-platformu",
+    "İlan Otomasyonları",
+    "Tek kayıttan farklı kanallara ilan",
+    "Geliştirme",
+    "Emlak ve oto galerileri için ilan hazırlığı, kanal uyarlaması ve yayın takibi.",
+    "İlan pilotu iste"
+  ],
+  [
+    "mr-pisi",
+    "Mr. Pisi",
+    "Kedi kumu seçimini kolaylaştıran ürün sayfası",
+    "Marka sitesi",
+    "Ürün faydalarını tek sayfada sunan, mobil öncelikli marka anlatımı.",
+    "Ürün sayfası iste"
+  ],
+  [
+    "hera-braid",
+    "Hera Braid · Buse Durmaz",
+    "Kartvizitten tek dokunuşla iletişime",
+    "Mobil web",
+    "Kartvizitteki QR kodunu sosyal hesaplar ve iletişim seçenekleriyle buluşturan mobil sayfa.",
+    "Dijital kartvizit iste"
+  ],
+  [
+    "gold-tracker",
+    "Gold Tracker",
+    "Altın işlemlerini tek ekranda izlemek",
+    "Mobil web uygulaması",
+    "Alım satım kayıtlarını ve kişisel portföy değişimini birlikte gösteren takip ekranı.",
+    "Takip paneli planla"
+  ],
+  [
+    "adres-moda",
+    "AdresModa",
+    "Kategoriden ürüne moda mağazası",
+    "Arşiv · WooCommerce",
+    "Kategori yapısı, ürün keşfi ve tema uyarlaması üzerine mağaza çalışması. Proje kapalı.",
+    "Mağaza tasarımı iste"
+  ],
+  [
+    "yasui",
+    "Yasui",
+    "Model erişimi ve kullanım maliyeti",
+    "Altyapı konsepti",
+    "Farklı dil modellerine tek bağlantı üzerinden erişim ve maliyet takibi için mimari taslak.",
+    "Model maliyetini incele"
+  ],
+  [
+    "mezat",
+    "Online Mezat",
+    "İlk tekliften açık artırma kapanışına",
+    "Ürün tasarımı",
+    "Canlı teklif akışını ve yönetici ekranlarını birlikte ele alan pazaryeri tasarımı.",
+    "Mezat akışını planla"
+  ],
+  [
+    "codex-skills",
+    "Codex Skills",
+    "Tekrarlanan ekip işlerini standartlaştırmak",
+    "Geliştirici araçları",
+    "Yeniden kullanılabilen görev yönergelerini düzenleme ve dağıtma kütüphanesi.",
+    "Ekibime özel paket iste"
+  ],
+  [
+    "stagekey",
+    "Stage Key",
+    "Müzisyenlerin ses paketi vitrini",
+    "Pazaryeri konsepti",
+    "Müzisyen kitlerini ve dijital ses paketlerini keşfetmek için web ve masaüstü ürün fikri.",
+    "Dijital katalog tasarla"
+  ],
+  [
+    "ai-trainer-kamu-egitimi",
+    "AI Trainer",
+    "Kamu ekipleri için yapay zekâ okuryazarlığı",
+    "Eğitim",
+    "Kamu çalışanlarına yönelik temel yapay zekâ kullanımını ele alan eğitim çalışması.",
+    "Atölye planla"
+  ],
+  [
+    "yapay-zeka-model-karsilastirmasi",
+    "Model Karşılaştırması",
+    "Aynı görevde altı yapay zekâ modeli",
+    "Araştırma",
+    "Kod kalitesi, hız, güvenilirlik ve görev takibi üzerinden altı modeli karşılaştıran çalışma.",
+    "Kendi görevimi ölç"
+  ],
+  [
+    "wpforge",
+    "WPForge",
+    "Site tarifinden WordPress kurulumuna",
+    "Geliştirici aracı",
+    "Site planını standart WP-CLI kurulum adımlarına bağlamayı amaçlayan araç.",
+    "Ajans kurulumu planla"
+  ]
+]
