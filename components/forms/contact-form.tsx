@@ -9,9 +9,8 @@ import { cn } from "@/lib/utils"
 import { contactSchema } from "@/lib/validations"
 
 import rows from '@/lib/projeler.json'
-import { SiteConfig } from "@/lib/site"
 
-const draft = process.env.NEXT_PUBLIC_HOSTINGER_STATIC === "1"
+const hosted = process.env.NEXT_PUBLIC_HOSTINGER_STATIC === "1"
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
@@ -43,18 +42,10 @@ export function ContactForm() {
       return
     }
 
-    if (draft) {
-      const { name, email, subject, message: body } = validation.data
-      setStatus("idle")
-      setMessage("Göndermek için e-posta uygulamanızda onaylayın. Açılmazsa mesajınızı " + SiteConfig.author.email + " adresine gönderebilirsiniz.")
-      window.location.href = "mailto:" + SiteConfig.author.email + "?subject=" + encodeURIComponent(subject.replace(/[\r\n]/g, " ")) + "&body=" + encodeURIComponent(body + "\n\n" + name + " <" + email + ">")
-      return
-    }
-
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(hosted ? "/contact.php" : "/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
         body: JSON.stringify(validation.data),
       })
 
@@ -64,7 +55,7 @@ export function ContactForm() {
         formRef.current?.reset()
       } else {
         setStatus("error")
-        setMessage("Bir hata oluştu. Lütfen tekrar deneyin.")
+        setMessage(res.status === 429 ? "Çok fazla gönderim yapıldı. Lütfen daha sonra tekrar deneyin." : "Mesaj iletilemedi. Tekrar deneyin veya mail@brkunluer.site adresine yazın.")
       }
     } catch {
       setStatus("error")
@@ -75,7 +66,7 @@ export function ContactForm() {
   return (
     <>
       <h2 className="text-heading-lg font-semibold tracking-tight mb-2">Proje talebi</h2>
-      <p className="text-body text-muted-foreground mb-8">{draft ? "Form bir e-posta taslağı açar. Son kontrol ve gönderim size ait." : "Projenizin kapsamını birkaç cümleyle anlatın."}</p>
+      <p className="text-body text-muted-foreground mb-8">Projenizin kapsamını birkaç cümleyle anlatın.</p>
 
       <form ref={formRef} onSubmit={event => { event.preventDefault(); void handleSubmit(new FormData(event.currentTarget)) }} className="space-y-6">
         <input type="text" name="honeypot" className="hidden" tabIndex={-1} autoComplete="off" readOnly />
@@ -104,7 +95,7 @@ export function ContactForm() {
           <p aria-live="polite" className={cn("text-sm", status === "idle" ? "text-muted-foreground" : status === "success" ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400")}>{message}</p>
         )}
 
-        <Button type="submit" variant="primary" size="lg" loading={status === "loading"}>{status === "loading" ? "Gönderiliyor..." : draft ? "E-posta taslağını aç" : "Mesajı Gönder"}</Button>
+        <Button type="submit" variant="primary" size="lg" loading={status === "loading"}>{status === "loading" ? "Gönderiliyor..." : "Mesajı Gönder"}</Button>
       </form>
     </>
   )
