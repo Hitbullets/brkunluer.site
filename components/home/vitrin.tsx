@@ -12,6 +12,7 @@ export function Vitrin(){
   const mobile=matchMedia('(max-width:800px)')
   const reduced=matchMedia('(prefers-reduced-motion:reduce), (max-height:610px)')
   const video=el.querySelector('video')!
+  const canvas=el.querySelector('canvas')!
   const play=el.querySelector<HTMLButtonElement>('.film')!
   const img=el.querySelector<HTMLImageElement>('.poster img')!
   const keys=Array.from(el.querySelectorAll<HTMLButtonElement>('#bar button'))
@@ -23,7 +24,7 @@ export function Vitrin(){
    const opt={signal}
    const compact=mobile.matches
    const still=reduced.matches
-   let active=-1,frame=0,playing=false,desired=0,loaded=false
+   let active=-1,frame=0,playing=false,desired=0,loaded=false,fallback=false
    el.classList.toggle('on',!still)
    el.classList.toggle('quiet',still)
    el.classList.remove('ready','cinema')
@@ -51,17 +52,36 @@ export function Vitrin(){
    function seek(){
     if(!playing&&video.readyState>=1&&!video.seeking&&Math.abs(video.currentTime-desired)>.025)video.currentTime=desired
    }
+   function enableVideoFallback(){
+    if(fallback||signal.aborted)return
+    fallback=true
+    el.classList.remove('ready')
+    video.muted=true
+    video.src='/vitrin.mp4'
+    video.load()
+   }
    function load(){
     if(loaded||still)return
     loaded=true
     if(compact){
-     video.muted=true
-     video.src='/vitrin.mp4'
-     video.load()
+     enableVideoFallback()
     }else{
+     let gl:WebGL2RenderingContext|null=null
+     try{gl=canvas.getContext('webgl2',{alpha:true,antialias:innerWidth>760})}catch{}
+     if(!gl){enableVideoFallback();return}
      const script=document.createElement('script')
      script.src='/vitrin.js'
-     script.onload=()=>{if(!signal.aborted)(window as Window & {vitrin?:(root:HTMLElement,s:AbortSignal)=>void}).vitrin?.(el,signal)}
+     script.onerror=enableVideoFallback
+     script.onload=()=>{
+      if(signal.aborted)return
+      try{(window as Window & {vitrin?:(root:HTMLElement,s:AbortSignal)=>void}).vitrin?.(el,signal)}catch{enableVideoFallback();return}
+      const observer=new MutationObserver(()=>{
+       if(!el.classList.contains('ready')&&!fallback)enableVideoFallback()
+      })
+      observer.observe(el,{attributes:true,attributeFilter:['class']})
+      const timer=setTimeout(()=>{if(!el.classList.contains('ready'))enableVideoFallback()},4000)
+      signal.addEventListener('abort',()=>{observer.disconnect();clearTimeout(timer)})
+     }
      document.head.append(script)
      signal.addEventListener('abort',()=>script.remove())
     }
@@ -75,7 +95,7 @@ export function Vitrin(){
     sync(p)
     if(p>.002)load()
     desired=Math.min(10.18,p*3)
-    if(compact)seek()
+    if(compact||fallback)seek()
    }
    function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
    function stop(){if(playing){cancelAnimationFrame(frame);frame=0}playing=false;video.pause();play.textContent='Filmi oynat'}
