@@ -3,7 +3,7 @@ import { Container } from '@/components/layout/container'
 import { ProjectCard } from '@/components/cards/project-card'
 import { getAllProjects } from '@/lib/content'
 
-const showcaseSlugs = ['cau-ink', 'saloniq', 'ai-factory-os', 'adres-moda']
+const showcaseSlugs = ['inkos', 'cau-ink', 'saloniq', 'ai-factory-os']
 
 export const metadata: Metadata = {
   alternates: { canonical: '/portfolyo' },
@@ -16,7 +16,7 @@ export default async function PortfolioPage() {
   const showcaseProjects = showcaseSlugs
     .map((slug) => projects.find((project) => project.slug === slug))
     .filter((project): project is NonNullable<typeof project> => Boolean(project))
-  const activeProjects = projects.filter((project) => project.portfolioTier === 'active-development')
+  const activeProjects = projects.filter((project) => !showcaseSlugs.includes(project.slug) && project.portfolioTier === 'active-development')
   const archiveProjects = projects.filter((project) => !showcaseSlugs.includes(project.slug) && project.portfolioTier !== 'active-development')
 
   return (

@@ -1,9 +1,9 @@
 export const SiteConfig = {
   name: 'Burak Ünlüer',
   shortName: 'brkunluer',
-  title: 'Burak Ünlüer | AI Factory ve İş Akışı Stüdyosu',
+  title: 'Burak Ünlüer | Web Tasarım ve Yapay Zekâ Otomasyonu',
   description:
-    'Tekrarlanan işleri insan kontrollü AI akışlarına ve çalışan dijital ürünlere dönüştürüyorum. AI Factory, ürün geliştirme ve iş akışı tasarımı.',
+    'Eskişehir’de işletmeler için web siteleri, randevu sistemleri ve insan onaylı yapay zekâ otomasyonları geliştiriyorum.',
   url: 'https://brkunluer.site',
   ogImage: '/og/default.png',
   keywords: [

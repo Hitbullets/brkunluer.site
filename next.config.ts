@@ -32,10 +32,12 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_PUBLIC_HOSTINGER_STATIC ? { output: "export" as const, trailingSlash: true } : {}),
   turbopack: {
     root: process.cwd(),
   },
   async headers() {
+    if (process.env.NEXT_PUBLIC_HOSTINGER_STATIC) return []
     return [
       {
         source: "/(.*)",
@@ -44,9 +46,11 @@ const nextConfig: NextConfig = {
     ]
   },
   images: {
+    unoptimized: Boolean(process.env.NEXT_PUBLIC_HOSTINGER_STATIC),
     formats: ["image/avif", "image/webp"],
     remotePatterns: [],
   },
 }
 
+if (process.env.NEXT_PUBLIC_HOSTINGER_STATIC) delete nextConfig.headers
 export default nextConfig
