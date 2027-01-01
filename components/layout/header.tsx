@@ -32,14 +32,14 @@ export function Header() {
             <span className='grid h-11 w-11 place-items-center rounded-sm bg-[#B4472D] font-mono text-sm font-bold tracking-tighter text-[#FFFAF3] transition-transform group-hover:rotate-[-6deg]'>BÜ</span>
             <span>
               <span className='block text-sm font-semibold tracking-[-0.02em]'>Burak Ünlüer</span>
-              <span className='mt-0.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground'>AI Factory / Studio</span>
+              <span className='mt-0.5 block font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground'>AI Factory / Eskişehir</span>
             </span>
           </Link>
 
           <div className='hidden items-center gap-1 xl:flex'>
             {SiteConfig.nav.map((item) => <NavLink key={item.href} href={item.href}>{item.label}</NavLink>)}
-            <Link href='/ai-is-akisi-sprinti' className='studio-header-cta ml-3 inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold'>
-              Sprinti keşfet <ArrowRight className='h-3.5 w-3.5' />
+            <Link href='/iletisim' className='studio-header-cta ml-3 inline-flex items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold'>
+              Teklif iste <ArrowRight className='h-3.5 w-3.5' />
             </Link>
             <Button variant='ghost' size='icon-sm' aria-label={themeLabel} onClick={() => setTheme(isDark ? 'light' : 'dark')} className='ml-1 text-foreground hover:bg-muted'>
               {isDark ? <Sun /> : <Moon />}
@@ -63,8 +63,8 @@ export function Header() {
             {SiteConfig.nav.map((item) => (
               <MobileNavLink key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>{item.label}</MobileNavLink>
             ))}
-            <Link href='/ai-is-akisi-sprinti' onClick={() => setMobileOpen(false)} className='studio-header-mobile-cta mt-3 flex items-center justify-between rounded-sm px-4 py-3 text-sm font-semibold'>
-              3 günlük AI İş Akışı Sprinti <ArrowRight className='h-4 w-4' />
+            <Link href='/iletisim' onClick={() => setMobileOpen(false)} className='studio-header-mobile-cta mt-3 flex items-center justify-between rounded-sm px-4 py-3 text-sm font-semibold'>
+              Teklif iste <ArrowRight className='h-4 w-4' />
             </Link>
           </div>
         </div>

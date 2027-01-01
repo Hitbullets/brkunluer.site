@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <p className='mt-4 text-body-lg text-muted-foreground'>
           Bu politika, brkunluer.site üzerinde hangi bilgilerin toplandığını ve bu bilgilerin nasıl kullanıldığını açıklar.
         </p>
-        <p className='mt-3 text-sm text-muted-foreground'>Son güncelleme: <time dateTime='2026-11-26'>26 Kasım 2026</time></p>
+        <p className='mt-3 text-sm text-muted-foreground'>Son güncelleme: <time dateTime='2026-12-31'>31 Aralık 2026</time></p>
       </header>
 
       <div className='prose-custom space-y-10'>
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Kullanım Verileri ve Analitik</h2>
-          <p>Site performansını ve içeriklerin kullanımını anlamak için Vercel Analytics kullanılabilir. Bu kapsamda sayfa görüntüleme ve teknik kullanım verileri, hizmetin çalışma biçimine uygun olarak işlenebilir.</p>
+          <p>Barındırma hizmeti, sitenin çalışması ve güvenliği için teknik erişim kayıtları tutabilir.</p>
         </section>
         <section>
           <h2>Bilgilerin Kullanımı</h2>
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Hizmet Sağlayıcılar</h2>
-          <p>Site Vercel altyapısında barındırılır. İletişim iletilerinin gönderimi ve e-posta yayın listesinin yönetiminde Resend kullanılabilir. Bu sağlayıcılar, hizmeti sunmak için gerekli verileri kendi gizlilik koşulları kapsamında işleyebilir.</p>
+          <p>Hostinger sürümünde iletişim formu cihazınızda e-posta taslağı açar. Göndermeyi seçtiğiniz bilgiler e-posta hizmetiniz aracılığıyla iletilir.</p>
         </section>
         <section>
           <h2>Saklama ve Güvenlik</h2>

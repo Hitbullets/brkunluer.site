@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     if (process.env.RESEND_API_KEY) {
       const { Resend } = await import("resend")
       const resend = new Resend(process.env.RESEND_API_KEY)
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: "brkunluer.site <noreply@brkunluer.site>",
         to: ["mail@brkunluer.site"],
         subject: `[brkunluer.site] ${validation.data.subject}`,
@@ -30,8 +30,9 @@ Konu: ${validation.data.subject}
 ${validation.data.message}
         `.trim(),
       })
+      if (result.error || !result.data?.id) return NextResponse.json({ error: "Mesaj iletilemedi." }, { status: 502 })
     } else {
-      console.log("[contact] message:", validation.data)
+      return NextResponse.json({ error: "E-posta hizmeti yapılandırılmamış." }, { status: 503 })
     }
 
     return NextResponse.json({ success: true, message: "Mesajınız gönderildi." })

@@ -3,6 +3,7 @@ import { Resend } from "resend"
 export type NewsletterSubscriptionResult = "subscribed" | "not_configured" | "failed"
 
 export function isNewsletterConfigured() {
+  if (process.env.NEXT_PUBLIC_HOSTINGER_STATIC) return false
   return Boolean(process.env.RESEND_API_KEY && process.env.RESEND_NEWSLETTER_SEGMENT_ID)
 }
 

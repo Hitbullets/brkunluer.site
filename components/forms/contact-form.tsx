@@ -8,6 +8,10 @@ import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 import { contactSchema } from "@/lib/validations"
 
+import { SiteConfig } from "@/lib/site"
+
+const draft = process.env.NEXT_PUBLIC_HOSTINGER_STATIC === "1"
+
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [message, setMessage] = useState("")
@@ -32,6 +36,14 @@ export function ContactForm() {
       return
     }
 
+    if (draft) {
+      const { name, email, subject, message: body } = validation.data
+      setStatus("idle")
+      setMessage("Göndermek için e-posta uygulamanızda onaylayın. Açılmazsa mesajınızı " + SiteConfig.author.email + " adresine gönderebilirsiniz.")
+      window.location.href = "mailto:" + SiteConfig.author.email + "?subject=" + encodeURIComponent(subject.replace(/[\r\n]/g, " ")) + "&body=" + encodeURIComponent(body + "\n\n" + name + " <" + email + ">")
+      return
+    }
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -39,7 +51,7 @@ export function ContactForm() {
         body: JSON.stringify(validation.data),
       })
 
-      if (res.ok) {
+      if (res.ok && (await res.json()).success === true) {
         setStatus("success")
         setMessage("Mesajınız gönderildi. En kısa sürede size dönüş yapacağım.")
         formRef.current?.reset()
@@ -55,10 +67,10 @@ export function ContactForm() {
 
   return (
     <>
-      <h2 className="text-heading-lg font-semibold tracking-tight mb-2">Mesaj Gönder</h2>
-      <p className="text-body text-muted-foreground mb-8">Proje teklifleri, sorularınız veya iş birliği fikirleriniz için formu doldurun.</p>
+      <h2 className="text-heading-lg font-semibold tracking-tight mb-2">Proje talebi</h2>
+      <p className="text-body text-muted-foreground mb-8">{draft ? "Form bir e-posta taslağı açar. Son kontrol ve gönderim size ait." : "Projenizin kapsamını birkaç cümleyle anlatın."}</p>
 
-      <form ref={formRef} action={handleSubmit} className="space-y-6">
+      <form ref={formRef} onSubmit={event => { event.preventDefault(); void handleSubmit(new FormData(event.currentTarget)) }} className="space-y-6">
         <input type="text" name="honeypot" className="hidden" tabIndex={-1} autoComplete="off" readOnly />
 
         <div>
@@ -82,10 +94,10 @@ export function ContactForm() {
         </div>
 
         {message && (
-          <p aria-live="polite" className={cn("text-sm", status === "success" ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400")}>{message}</p>
+          <p aria-live="polite" className={cn("text-sm", status === "idle" ? "text-muted-foreground" : status === "success" ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400")}>{message}</p>
         )}
 
-        <Button type="submit" variant="primary" size="lg" loading={status === "loading"}>{status === "loading" ? "Gönderiliyor..." : "Mesajı Gönder"}</Button>
+        <Button type="submit" variant="primary" size="lg" loading={status === "loading"}>{status === "loading" ? "Gönderiliyor..." : draft ? "E-posta taslağını aç" : "Mesajı Gönder"}</Button>
       </form>
     </>
   )
